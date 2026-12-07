@@ -1,4 +1,4 @@
-<a href="https://pythonhack000.github.io"><img src="banner.jpg" alt="Bekha, full-stack developer in Dushanbe" width="100%"></a>
+<a href="https://pythonhack000.github.io"><img src="card.svg" alt="Terminal card: a spinning ASCII Earth with Dushanbe marked, and Bekha's stack, shipped projects and commit count" width="100%"></a>
 
 ### Behruz Nabizoda (Bekha), full-stack developer in Dushanbe, Tajikistan
 
