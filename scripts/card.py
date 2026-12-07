@@ -8,6 +8,7 @@ they can't be fetched, so a broken run never overwrites a good card.
 import json
 import os
 import random
+import re
 import sys
 import urllib.request
 from datetime import date, datetime
@@ -28,6 +29,8 @@ INFO_X, INFO_Y, INFO_STEP = 476, 222, 20
 VALUE_OFFSET = 90
 PIXEL, PIXEL_GAP = 9, 1
 TYPE_START, TYPE_STEP = 1.5, 0.11
+
+PORTFOLIO_PROJECTS = "https://raw.githubusercontent.com/pythonhack000/pythonhack000.github.io/main/script.js"
 
 QUERY = """query($login:String!){ user(login:$login){ createdAt
   repositories(first:3, ownerAffiliations:OWNER, privacy:PUBLIC,
@@ -66,6 +69,21 @@ def fetch_stats() -> dict:
     }
 
 
+def count_shipped(source: str) -> int:
+    """Projects listed on the portfolio: the entries of `const PROJECTS = Object.freeze([...])`."""
+    match = re.search(r"const PROJECTS = Object\.freeze\(\[(.*?)\]\);", source, re.S)
+    count = len(re.findall(r"^\s*\{\s*name:", match.group(1), re.M)) if match else 0
+    if count == 0:
+        raise SystemExit("could not find the PROJECTS list in the portfolio's script.js")
+    return count
+
+
+def fetch_shipped() -> int:
+    req = urllib.request.Request(PORTFOLIO_PROJECTS, headers={"User-Agent": "profile-card"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return count_shipped(res.read().decode("utf-8"))
+
+
 def latest_repo(nodes: list[dict]) -> tuple[str, date] | None:
     """The newest push outside this profile repo, whose daily card commits would always win."""
     for node in nodes:
@@ -96,7 +114,7 @@ def info_rows(stats: dict, today: date) -> list[tuple[str, str]]:
         ("host", "DII, computer science, class of 2029"),
         ("shell", "typescript, python, c/c++"),
         ("stack", "react · expo · supabase · three.js"),
-        ("shipped", "15 products, some running real shops"),
+        ("shipped", f"{stats['shipped']} products, some running real shops"),
         ("hackathons", "nasa space apps · kiroween · reddit"),
         ("commits", f"{stats['commits']:,} in the last 12 months"),
         ("hobby", "ctf, breaking my own apps first"),
@@ -287,7 +305,8 @@ def build(stats: dict, today: date) -> str:
 
 
 def main() -> None:
-    svg = build(fetch_stats(), date.today())
+    stats = {**fetch_stats(), "shipped": fetch_shipped()}
+    svg = build(stats, date.today())
     (ROOT / "card.svg").write_text(svg, encoding="utf-8")
     print(f"card.svg written, {len(svg) // 1024} KB", file=sys.stderr)
 
