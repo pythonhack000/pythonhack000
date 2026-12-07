@@ -30,7 +30,8 @@ PIXEL, PIXEL_GAP = 9, 1
 TYPE_START, TYPE_STEP = 1.5, 0.11
 
 QUERY = """query($login:String!){ user(login:$login){ createdAt
-  repositories(ownerAffiliations:OWNER, privacy:PUBLIC){ totalCount }
+  repositories(first:3, ownerAffiliations:OWNER, privacy:PUBLIC,
+    orderBy:{field:PUSHED_AT, direction:DESC}){ nodes{ name pushedAt } }
   contributionsCollection{ totalCommitContributions } } }"""
 
 # 5x7 bitmaps, one string per row
@@ -60,9 +61,26 @@ def fetch_stats() -> dict:
         raise SystemExit(f"GitHub API returned no user: {payload.get('errors')}")
     return {
         "created": datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00")).date(),
-        "repos": user["repositories"]["totalCount"],
+        "latest": latest_repo(user["repositories"]["nodes"]),
         "commits": user["contributionsCollection"]["totalCommitContributions"],
     }
+
+
+def latest_repo(nodes: list[dict]) -> tuple[str, date] | None:
+    """The newest push outside this profile repo, whose daily card commits would always win."""
+    for node in nodes:
+        if node["name"] != LOGIN and node["pushedAt"]:
+            return node["name"], datetime.fromisoformat(node["pushedAt"].replace("Z", "+00:00")).date()
+    return None
+
+
+def now_line(latest: tuple[str, date] | None, today: date) -> str:
+    if not latest:
+        return "between projects"
+    name, pushed = latest
+    days = (today - pushed).days
+    when = "today" if days <= 0 else "yesterday" if days == 1 else f"{days} days ago"
+    return f"hacking on {name}  ({when})"
 
 
 def uptime(since: date, today: date) -> str:
@@ -81,8 +99,8 @@ def info_rows(stats: dict, today: date) -> list[tuple[str, str]]:
         ("shipped", "15 products, some running real shops"),
         ("hackathons", "nasa space apps · kiroween · reddit"),
         ("commits", f"{stats['commits']:,} in the last 12 months"),
-        ("repos", f"{stats['repos']} public"),
         ("hobby", "ctf, breaking my own apps first"),
+        ("now", now_line(stats["latest"], today)),
         ("status", "open to remote work  ->  t.me/sabr_sf0"),
     ]
 
@@ -236,7 +254,7 @@ def info_svg(rows: list[tuple[str, str]]) -> str:
 
 def palette_svg(delay: float) -> str:
     shades = ("#2a1d08", "#4a3410", "#7a5412", "#a87410", "#d69200", "#ffb000", "#ffc94d", "#ffe4a3")
-    y = INFO_Y + 11 * INFO_STEP + 8
+    y = INFO_Y + 12 * INFO_STEP - 4
     blocks = "".join(
         f'<rect x="{INFO_X + i * 30}" y="{y}" width="30" height="14" fill="{c}"/>' for i, c in enumerate(shades)
     )
