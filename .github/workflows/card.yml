@@ -20,13 +20,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow==11.0.0
-      - run: python scripts/card.py
+      - run: python scripts/card.py && python scripts/readme.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit the card if it changed
+      - name: Commit the card and the README if they changed
         run: |
-          git diff --quiet card.svg && exit 0
+          git diff --quiet card.svg README.md && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile card" card.svg
+          git commit -m "chore: refresh profile card" card.svg README.md
           git push

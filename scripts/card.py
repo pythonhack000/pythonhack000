@@ -16,6 +16,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from globe import render
+from record import fetch_record, podiums
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGIN = "pythonhack000"
@@ -101,6 +102,12 @@ def now_line(latest: tuple[str, date] | None, today: date) -> str:
     return f"hacking on {name}  ({when})"
 
 
+def hackathon_line(record: list[dict]) -> str:
+    places = " · ".join(f"{label} place" for label, _ in podiums(record))
+    entered = f"{len(record)} entered"
+    return f"{places} · {entered}" if places else entered
+
+
 def uptime(since: date, today: date) -> str:
     months = (today.year - since.year) * 12 + today.month - since.month - (today.day < since.day)
     years, months = divmod(months, 12)
@@ -115,7 +122,7 @@ def info_rows(stats: dict, today: date) -> list[tuple[str, str]]:
         ("shell", "typescript, python, c/c++"),
         ("stack", "react · expo · supabase · three.js"),
         ("shipped", f"{stats['shipped']} products, some running real shops"),
-        ("hackathons", "nasa space apps · kiroween · reddit"),
+        ("hackathons", hackathon_line(stats["record"])),
         ("commits", f"{stats['commits']:,} in the last 12 months"),
         ("hobby", "ctf, breaking my own apps first"),
         ("now", now_line(stats["latest"], today)),
@@ -305,7 +312,7 @@ def build(stats: dict, today: date) -> str:
 
 
 def main() -> None:
-    stats = {**fetch_stats(), "shipped": fetch_shipped()}
+    stats = {**fetch_stats(), "shipped": fetch_shipped(), "record": fetch_record()}
     svg = build(stats, date.today())
     (ROOT / "card.svg").write_text(svg, encoding="utf-8")
     print(f"card.svg written, {len(svg) // 1024} KB", file=sys.stderr)
