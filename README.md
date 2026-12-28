@@ -9,7 +9,7 @@ I build products alone, from the first commit to the live server. <!-- shipped -
 **Hackathon podiums**
 
 <!-- podiums -->
-- **1st place**, Water Supply and Sanitation Hackathon, 2026
+- **1st place**, Water Supply and Sanitation Hackathon, 2026: Obi Zulol. Three apps for water problems: a resident reports one, a worker takes the job, an admin sees all of them. AI works out what kind of problem it is.
 - **2nd place**, Youth 4 Safe Migration Hackathon, 2026: [SafeWay](https://safeway-vert.vercel.app). Checks job ads for work abroad, sent as text, a screenshot or a voice message, before a person in Tajikistan pays for a fake visa.
 <!-- /podiums -->
 

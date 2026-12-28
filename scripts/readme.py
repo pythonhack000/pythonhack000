@@ -21,7 +21,10 @@ def fill(text: str, name: str, value: str) -> str:
 
 def podium_line(label: str, entry: dict) -> str:
     line = f"- **{label} place**, {entry['title']}, {entry['year']}"
-    projects = [f"[{p['name']}]({p['url']}). {p['summary']}" for p in entry["projects"] if p.get("url")]
+    projects = [
+        f"[{p['name']}]({p['url']}). {p['summary']}" if p.get("url") else f"{p['name']}. {p['summary']}"
+        for p in entry["projects"]
+    ]
     return f"{line}: {' '.join(projects)}" if projects else line
 
 
