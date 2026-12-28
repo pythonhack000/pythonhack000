@@ -9,7 +9,7 @@ I build products, most of them alone, from the first commit to the live server. 
 **Hackathon podiums**
 
 <!-- podiums -->
-- **1st place**, Water Supply and Sanitation Hackathon, 2026: [AquaInspect](https://aqua-x.vercel.app). One system for residents, repair crews and dispatchers: a resident reports a leak with a photo and a point on the map, the crew takes the job, the dispatcher sees all of it. AI suggests the type and the urgency, a person decides.
+- **1st place**, Water Supply and Sanitation Hackathon, 2026: [AquaInspect](https://pythonhack000.github.io/aqua/). One system for residents, repair crews and dispatchers: a resident reports a leak with a photo and a point on the map, the crew takes the job, the dispatcher sees all of it. AI suggests the type and the urgency, a person decides.
 - **2nd place**, Youth 4 Safe Migration Hackathon, 2026: [SafeWay](https://safeway-vert.vercel.app). Checks job ads for work abroad, sent as text, a screenshot or a voice message, before a person in Tajikistan pays for a fake visa.
 <!-- /podiums -->
 
