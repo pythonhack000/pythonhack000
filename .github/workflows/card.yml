@@ -11,6 +11,8 @@ on:
 permissions:
   contents: write
 
+concurrency: card
+
 jobs:
   build:
     runs-on: ubuntu-latest
