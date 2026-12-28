@@ -2,7 +2,7 @@
 
 ### Behruz Nabizoda (Bekha), full-stack developer in Dushanbe
 
-I build products alone, from the first commit to the live server. <!-- shipped -->22<!-- /shipped --> shipped, several running for real businesses in Tajikistan. **Open to remote work and freelance.**
+I build products, most of them alone, from the first commit to the live server. <!-- shipped -->22<!-- /shipped --> shipped, several running for real businesses in Tajikistan. **Open to remote work and freelance.**
 
 [Portfolio](https://pythonhack000.github.io) · [Telegram](https://t.me/sabr_sf0) · [LinkedIn](https://www.linkedin.com/in/behruz-nabizoda-669491238/) · [Email](mailto:pythonhack000@gmail.com)
 
